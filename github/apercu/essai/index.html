@@ -57,14 +57,12 @@
   #ro { display: flex; align-items: center; justify-content: center; gap: 6px; left: 14px; width: 224px; border-radius: 12px; box-shadow: 0 6px 16px rgba(194,54,47,.35); }
   @media (max-width: 760px) { nav { width: auto; } .marque, .sous { display: none; } button { padding: 6px 9px; } .ic { width: 24px; height: 24px; } #ro { left: auto; width: auto; box-shadow: none; } }
 </style>
-</head>
+<style>#bwProp{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#1F9D55;color:#fff;font:700 12px/1.35 system-ui,sans-serif;box-shadow:0 4px 12px rgba(31,157,85,.3)} #bwProp a{display:inline-block;margin-top:6px;color:#fff;background:rgba(0,0,0,.2);padding:3px 10px;border-radius:99px;text-decoration:none} @media (max-width:760px){#bwProp{margin:0;flex-shrink:0;white-space:nowrap;padding:6px 10px}#bwProp a{margin:0 0 0 6px}}</style></head>
 <body>
-<div id="bwEssai" style="position:fixed;top:0;left:0;right:0;z-index:30;background:#1F9D55;color:#fff;font:700 12.5px/1.35 system-ui,sans-serif;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)"><span id="bwEssaiTxt">Proposition en cours (pas encore validée)</span><a href="../index.html" style="color:#fff;background:rgba(0,0,0,.18);padding:3px 10px;border-radius:99px;text-decoration:none">Revenir à la version en ligne</a></div>
-<script>fetch('info.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ if(j&&j.texte) document.getElementById('bwEssaiTxt').textContent='Proposition en cours : '+j.texte+' (pas encore validée)'; }).catch(function(){});</script>
-<style>body{padding-top:30px}</style>
 
 <div id="ro"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> APERÇU — lecture seule : rien n’est enregistré ni envoyé</div>
 <nav aria-label="Projets">
+  <div id="bwProp"><span id="bwPropTxt"></span> (pas encore validée)<br><a href="../index.html">‹ Revenir à la version en ligne</a></div>
   <div class="marque"><img src="../bw-logo-site-blanc.png" alt="">BlueWavea</div>
   <div class="sous">Aperçus — utilisation seule</div>
   <div class="titre">Applications</div>
@@ -320,5 +318,6 @@
   ['vue', 'docapp'].forEach(function (id) { var f = document.getElementById(id); if (!f) return; f.addEventListener('load', function () { masquer(f); }); setInterval(function () { masquer(f); }, 1500); });
 })();
 </script>
+<script>fetch('info.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ if(!j||!j.texte) return; document.getElementById('bwPropTxt').textContent='Proposition en cours : '+j.texte; document.getElementById('bwProp').style.display='block'; }).catch(function(){});</script>
 </body>
 </html>

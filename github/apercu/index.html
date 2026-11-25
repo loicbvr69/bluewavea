@@ -42,26 +42,41 @@
     nav { padding-bottom: 8px; align-items: center; }
     #v107m { white-space: nowrap !important; flex-shrink: 0; margin: 0 !important; padding: 6px 10px !important; align-self: center; }
   }
+
+  /* (25/11/2026) nouveau visuel de la page Aperçus = celui du menu de l'appli */
+  nav { width: 252px; background: radial-gradient(120% 40% at 0% 0%, rgba(95,180,232,.06) 0%, rgba(95,180,232,0) 60%), linear-gradient(180deg, #152A63 0%, #0F1E48 100%); border-right: 1px solid rgba(255,255,255,.06); }
+  .marque { display: flex; align-items: center; gap: 10px; font-size: 18px; letter-spacing: .2px; padding: 2px 10px 4px; }
+  .marque img { width: 34px; height: auto; display: block; filter: drop-shadow(0 3px 8px rgba(0,0,0,.35)); }
+  .sous { padding-left: 54px; }
+  .titre { color: #8FB8DE; font-size: 10px; letter-spacing: .12em; padding: 14px 10px 5px; }
+  button { display: flex; align-items: center; gap: 11px; padding: 7px 10px; font-size: 13.5px; font-weight: 600; color: #E8F0FA; border: 1px solid transparent; transition: background .15s, border-color .15s; }
+  button:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.06); }
+  button[aria-current="true"] { background: linear-gradient(90deg, rgba(47,125,209,.55), rgba(47,125,209,.28)); border-color: rgba(124,196,242,.35); color: #fff; }
+  .ic { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10); }
+  button[aria-current="true"] .ic { background: rgba(255,255,255,.14); }
+  #ro { display: flex; align-items: center; justify-content: center; gap: 6px; left: 14px; width: 224px; border-radius: 12px; box-shadow: 0 6px 16px rgba(194,54,47,.35); }
+  @media (max-width: 760px) { nav { width: auto; } .marque, .sous { display: none; } button { padding: 6px 9px; } .ic { width: 24px; height: 24px; } #ro { left: auto; width: auto; box-shadow: none; } }
 </style>
-</head>
+<style>#bwProp{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#1F9D55;color:#fff;font:700 12px/1.35 system-ui,sans-serif;box-shadow:0 4px 12px rgba(31,157,85,.3)} #bwProp a{display:inline-block;margin-top:6px;color:#fff;background:rgba(0,0,0,.2);padding:3px 10px;border-radius:99px;text-decoration:none} @media (max-width:760px){#bwProp{margin:0;flex-shrink:0;white-space:nowrap;padding:6px 10px}#bwProp a{margin:0 0 0 6px}}</style></head>
 <body>
-<div id="ro">🔒 APERÇU — lecture seule : rien n’est enregistré ni envoyé</div>
+<div id="ro"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> APERÇU — lecture seule : rien n’est enregistré ni envoyé</div>
 <nav aria-label="Projets">
-  <div class="marque">BlueWavea</div>
+  <div id="bwProp"><span id="bwPropTxt"></span><br><a href="essai/index.html">Voir la proposition ›</a></div>
+  <div class="marque"><img src="bw-logo-site-blanc.png" alt="">BlueWavea</div>
   <div class="sous">Aperçus — utilisation seule</div>
   <div class="titre">Applications</div>
-  <button data-src="../pc/index.html" data-tel="0">💻 Application PC</button>
-  <button data-src="../mobile/index.html" data-tel="1">📱 Application mobile</button>
-  <button data-src="../helios/index.html" data-tel="0">✨ H.É.L.I.O.S.</button>
+  <button data-src="../pc/index.html" data-tel="0"><span class="ic" style="--c:#7CC4F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CC4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Application PC</button>
+  <button data-src="../mobile/index.html" data-tel="1"><span class="ic" style="--c:#7CC4F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CC4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Application mobile</button>
+  <button data-src="../helios/index.html" data-tel="0"><span class="ic" style="--c:#F2C46B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C46B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 7 21l-2.94-6.94L-2.88 11 4.06 8.06 7 1l2.94 7.06L16.88 11z" transform="translate(4 1) scale(.85)"/><path d="M20 3v4M22 5h-4"/></svg></span>H.É.L.I.O.S.</button>
   <div class="titre">Site et documents</div>
-  <button data-src="site.dc.html" data-tel="0">🌐 Site (maquette)</button>
-  <button data-src="espace-client.dc.html" data-tel="0">👤 Espace client</button>
-  <button data-src="contrats-modeles.html" data-tel="0">✍️ Contrat / Devis / Facture / Compte rendu</button>
+  <button data-src="site.dc.html" data-tel="0"><span class="ic" style="--c:#6FD3A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FD3A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Site (maquette)</button>
+  <button data-src="espace-client.dc.html" data-tel="0"><span class="ic" style="--c:#B9A3F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B9A3F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Espace client</button>
+  <button data-src="contrats-modeles.html" data-tel="0"><span class="ic" style="--c:#F2A65A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2A65A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 19.5v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8.5L18 5.5"/><path d="M8 18h1"/><path d="M18.42 9.61a2.1 2.1 0 1 1 2.97 2.97L16.95 17 13 18l.99-3.95 4.43-4.44Z"/></svg></span>Contrat / Devis / Facture / Compte rendu</button>
   <div class="titre">Documents — vrais, sur papier</div>
-  <button data-src="../pc/index.html" data-tel="0" data-doc="crclient">📨 Compte rendu client</button>
+  <button data-src="../pc/index.html" data-tel="0" data-doc="crclient"><span class="ic" style="--c:#F28B9B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F28B9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>Compte rendu client</button>
   <div class="titre">Print</div>
-  <button data-src="flyer.dc.html" data-tel="0">📄 Flyer</button>
-  <button data-src="carte-de-visite.html" data-tel="0">🪪 Carte de visite</button>
+  <button data-src="flyer.dc.html" data-tel="0"><span class="ic" style="--c:#7CC4F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CC4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8M8 17h5"/></svg></span>Flyer</button>
+  <button data-src="carte-de-visite.html" data-tel="0"><span class="ic" style="--c:#6FD3A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FD3A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg></span>Carte de visite</button>
 </nav>
 <main id="zone"><iframe id="vue" title="Aperçu" allow="microphone; geolocation; clipboard-write"></iframe><div id="papier"></div><iframe id="docapp" title="" aria-hidden="true" tabindex="-1" style="position:absolute;left:-12000px;top:0;width:1280px;height:900px;border:0;pointer-events:none"></iframe></main>
 <script>
@@ -302,9 +317,6 @@
   ['vue', 'docapp'].forEach(function (id) { var f = document.getElementById(id); if (!f) return; f.addEventListener('load', function () { masquer(f); }); setInterval(function () { masquer(f); }, 1500); });
 })();
 </script>
-
-<!-- (25/11/2026) « on travaille sur l'aperçu » : quand une proposition est en ligne dans essai/, un bandeau vert l'annonce -->
-<div id="bwProp" style="display:none;position:fixed;top:10px;right:14px;z-index:40;background:#1F9D55;color:#fff;font:700 12.5px/1.35 system-ui,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 6px 16px rgba(31,157,85,.35);max-width:420px"><span id="bwPropTxt"></span> <a href="essai/index.html" style="color:#fff;background:rgba(0,0,0,.18);padding:3px 10px;border-radius:99px;text-decoration:none;margin-left:6px;white-space:nowrap">Voir la proposition</a></div>
 <script>fetch('essai/info.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ if(!j||!j.texte) return; document.getElementById('bwPropTxt').textContent='Proposition en cours : '+j.texte; document.getElementById('bwProp').style.display='block'; }).catch(function(){});</script>
 </body>
 </html>
