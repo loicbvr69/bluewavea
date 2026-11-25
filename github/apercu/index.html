@@ -50,19 +50,15 @@
   <div class="marque">BlueWavea</div>
   <div class="sous">Aperçus — utilisation seule</div>
   <div class="titre">Applications</div>
-  <button data-src="../pc/" data-tel="0">💻 Application PC</button>
-  <button data-src="../mobile/" data-tel="1">📱 Application mobile</button>
+  <button data-src="../pc/index.html" data-tel="0">💻 Application PC</button>
+  <button data-src="../mobile/index.html" data-tel="1">📱 Application mobile</button>
   <button data-src="../helios/index.html" data-tel="0">✨ H.É.L.I.O.S.</button>
   <div class="titre">Site et documents</div>
   <button data-src="site.dc.html" data-tel="0">🌐 Site (maquette)</button>
   <button data-src="espace-client.dc.html" data-tel="0">👤 Espace client</button>
-  <button data-src="contrats-modeles.html" data-tel="0">✍️ Contrat / Devis / Facture</button>
+  <button data-src="contrats-modeles.html" data-tel="0">✍️ Contrat / Devis / Facture / Compte rendu</button>
   <div class="titre">Documents — vrais, sur papier</div>
-  <button data-src="../pc/" data-tel="0" data-doc="facture">🧾 Facture</button>
-  <button data-src="../pc/" data-tel="0" data-doc="devis">📝 Devis</button>
-  <button data-src="../pc/" data-tel="0" data-doc="cr">📋 Compte Rendu</button>
-  <button data-src="../pc/" data-tel="0" data-doc="crclient">📨 Compte rendu client</button>
-  <button data-src="../pc/" data-tel="0" data-doc="bilan">📊 Bilan comptable</button>
+  <button data-src="../pc/index.html" data-tel="0" data-doc="crclient">📨 Compte rendu client</button>
   <div class="titre">Print</div>
   <button data-src="flyer.dc.html" data-tel="0">📄 Flyer</button>
   <button data-src="carte-de-visite.html" data-tel="0">🪪 Carte de visite</button>
@@ -78,8 +74,15 @@
        (#docapp), préchargée en arrière-plan dès l'ouverture de la page et jamais remplacée par les autres aperçus ; le
        document n'est recopié qu'une fois l'application entièrement prête (fin de l'écran de démarrage). */
     var papier = document.getElementById('papier'), app = document.getElementById('docapp'), tour = 0;
-    function chargerApp() { if (!app.getAttribute('src')) app.src = '../pc/#papier'; }
-    setTimeout(chargerApp, 1200);
+    /* (24/11/2026) « l'application PC et mobile manque de réactivité » : cause trouvée — cette application cachée (une
+       2e appli PC complète) démarrait 1,2 s après l'ouverture et fabriquait les 5 documents PENDANT que l'on utilisait l'appli
+       (même fil d'exécution : jusqu'à 2 s de blocage par clic). Désormais : elle ne démarre que quand on n'utilise plus
+       l'appli depuis 4 s (ou quand on ouvre un document), et elle est déchargée dès que les documents sont prêts. */
+    function chargerApp() { if (!/index\.html#papier/.test(app.getAttribute('src') || '')) app.src = '../pc/index.html#papier'; }
+    function libererApp() { if (/index\.html#papier/.test(app.getAttribute('src') || '')) app.src = 'about:blank'; }
+    var derniereAction = Date.now(), surDoc = false;
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function () { derniereAction = Date.now(); }, true); });
+    setInterval(function () { try { var d = vue.contentDocument; if (d && !d.__bwAct) { d.__bwAct = true; ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input'].forEach(function (ev) { d.addEventListener(ev, function () { derniereAction = Date.now(); }, true); }); } } catch (e) {} }, 1000);
     var attendre = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     function logique() {
       try {
@@ -253,7 +256,7 @@
         await afficher(CACHE[doc], t);
         /* remise à jour discrète : la feuille n'est remplacée que si le document a changé */
         var avant = CACHE[doc].html;
-        fabriquer(doc).then(function (res) { if (t === tour && res && !res.erreur && res.html !== avant) afficher(res, t); });
+        fabriquer(doc).then(function (res) { if (t === tour && res && !res.erreur && res.html !== avant) afficher(res, t); if (!surDoc) libererApp(); });
         return;
       }
       cadre('Préparation du document…', '<div id="pAtt" style="color:#fff;font-size:14px;opacity:.85;margin-top:40px">Le document est fabriqué à partir de vos vraies données (lecture seule).</div>');
@@ -261,16 +264,28 @@
       if (t !== tour) return;
       await afficher(res, t);
     }
-    /* préparation à l'avance de tous les documents dès que l'application cachée est prête */
-    setTimeout(function () { ['facture', 'devis', 'cr', 'crclient', 'bilan'].forEach(function (k) { fabriquer(k); }); }, 1500);
+    /* préparation à l'avance de tous les documents, seulement quand l'appli affichée est prête et inutilisée depuis 4 s,
+       puis l'application cachée est déchargée (plus aucun calcul en double pendant le travail) */
+    var prepare = false;
+    function preparer() {
+      if (prepare) return;
+      var pret = false; try { var d = vue.contentDocument; pret = !vue.getAttribute('src') || !/(pc|mobile)\//.test(vue.getAttribute('src')) || !!(d && d.body && d.body.classList.contains('bw-splash-fini')); } catch (e) { pret = true; }
+      if (!pret || Date.now() - derniereAction < 4000) { setTimeout(preparer, 1000); return; }
+      prepare = true;
+      Promise.all(['crclient'].map(function (k) { return fabriquer(k); })).then(function () { if (!surDoc) libererApp(); });
+    }
+    setTimeout(preparer, 3000);
     function ouvrir(b) {
       boutons.forEach(function (x) { x.setAttribute('aria-current', x === b ? 'true' : 'false'); });
       zone.className = b.getAttribute('data-tel') === '1' ? 'tel' : '';
       var src = b.getAttribute('data-src'), doc = b.getAttribute('data-doc');
+      surDoc = !!doc;
       if (doc) { surPapier(doc); }
       else {
         tour++; papier.style.display = 'none';
         vue.src = src;
+        /* retour sur une appli : l'application cachée est déchargée dès que les documents en cours sont finis */
+        file.then(function () { if (!surDoc && prepare) libererApp(); });
       }
       try { localStorage.setItem('bw-apercu-page', src + (doc ? '#' + doc : '')); } catch (e) {}
     }
