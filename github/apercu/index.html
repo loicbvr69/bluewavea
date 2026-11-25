@@ -302,5 +302,9 @@
   ['vue', 'docapp'].forEach(function (id) { var f = document.getElementById(id); if (!f) return; f.addEventListener('load', function () { masquer(f); }); setInterval(function () { masquer(f); }, 1500); });
 })();
 </script>
+
+<!-- (25/11/2026) « on travaille sur l'aperçu » : quand une proposition est en ligne dans essai/, un bandeau vert l'annonce -->
+<div id="bwProp" style="display:none;position:fixed;top:10px;right:14px;z-index:40;background:#1F9D55;color:#fff;font:700 12.5px/1.35 system-ui,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 6px 16px rgba(31,157,85,.35);max-width:420px"><span id="bwPropTxt"></span> <a href="essai/index.html" style="color:#fff;background:rgba(0,0,0,.18);padding:3px 10px;border-radius:99px;text-decoration:none;margin-left:6px;white-space:nowrap">Voir la proposition</a></div>
+<script>fetch('essai/info.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ if(!j||!j.texte) return; document.getElementById('bwPropTxt').textContent='Proposition en cours : '+j.texte; document.getElementById('bwProp').style.display='block'; }).catch(function(){});</script>
 </body>
 </html>
