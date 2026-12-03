@@ -56,6 +56,10 @@
   button[aria-current="true"] .ic { background: rgba(255,255,255,.14); }
   #ro { display: flex; align-items: center; justify-content: center; gap: 6px; left: 14px; width: 224px; border-radius: 12px; box-shadow: 0 6px 16px rgba(194,54,47,.35); }
   @media (max-width: 760px) { nav { width: auto; } .marque, .sous { display: none; } button { padding: 6px 9px; } .ic { width: 24px; height: 24px; } #ro { left: auto; width: auto; box-shadow: none; } }
+  /* (03/12/2026, Loïc : « sur le mobile l'aperçu de l'application PC bug complet ») sur téléphone et tablette (zone < 1100 px), l'application PC
+     s'affiche en VRAI format ordinateur (1280 px de large) réduit à la largeur de l'écran, au lieu d'être écrasée */
+  main.reduit { display: block; overflow: hidden; background: #C9D6E3; }
+  main.reduit #vue { position: absolute; left: 0; top: 0; transform-origin: 0 0; box-shadow: 0 20px 50px rgba(20,38,92,.25); }
 </style>
 <style>#bwProp{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#1F9D55;color:#fff;font:700 12px/1.35 system-ui,sans-serif;box-shadow:0 4px 12px rgba(31,157,85,.3)} #bwProp a{display:inline-block;margin-top:6px;color:#fff;background:rgba(0,0,0,.2);padding:3px 10px;border-radius:99px;text-decoration:none} @media (max-width:760px){#bwProp{margin:0;flex-shrink:0;white-space:nowrap;padding:6px 10px}#bwProp a{margin:0 0 0 6px}}</style></head>
 <body>
@@ -66,7 +70,7 @@
   <div class="marque"><img src="../bw-logo-site-blanc.png" alt="">BlueWavea</div>
   <div class="sous">Aperçus — utilisation seule</div>
   <div class="titre">Applications</div>
-  <button data-src="pc/index.html" data-tel="0"><span class="ic" style="--c:#7CC4F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CC4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Application PC</button>
+  <button data-src="pc/index.html" data-tel="0" data-bureau="1"><span class="ic" style="--c:#7CC4F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CC4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Application PC</button>
   <button data-src="mobile/index.html" data-tel="1"><span class="ic" style="--c:#7CC4F2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CC4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Application mobile</button>
   <button data-src="../../helios/index.html" data-tel="0"><span class="ic" style="--c:#F2C46B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C46B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 7 21l-2.94-6.94L-2.88 11 4.06 8.06 7 1l2.94 7.06L16.88 11z" transform="translate(4 1) scale(.85)"/><path d="M20 3v4M22 5h-4"/></svg></span>H.É.L.I.O.S.</button>
   <div class="titre">Site et documents</div>
@@ -292,9 +296,25 @@
       Promise.all(['crclient'].map(function (k) { return fabriquer(k); })).then(function () { if (!surDoc) libererApp(); });
     }
     setTimeout(preparer, 3000);
+    /* (03/12/2026) application PC sur téléphone : format ordinateur réduit à la largeur de l'écran */
+    function ajusterBureau() {
+      var v = document.getElementById('vue');
+      zone.classList.remove('reduit');
+      if (zone.classList.contains('bureau') && zone.clientWidth < 1100) {
+        zone.classList.add('reduit');
+        /* écran d'ordinateur de 1100 px de large, pas plus haut que 1,25 × sa largeur (sinon les graphiques s'étirent) ;
+           centré verticalement sur le fond gris-bleu, comme l'aperçu du mobile */
+        var L = 1100, k = zone.clientWidth / L, H = Math.min(Math.ceil(zone.clientHeight / k), Math.round(L * 1.25));
+        v.style.width = L + 'px'; v.style.height = H + 'px'; v.style.top = Math.max(0, Math.round((zone.clientHeight - H * k) / 2)) + 'px';
+        v.style.transform = 'scale(' + k + ')';
+      } else { v.style.width = ''; v.style.height = ''; v.style.transform = ''; v.style.top = ''; }
+    }
+    window.addEventListener('resize', ajusterBureau);
     function ouvrir(b) {
       boutons.forEach(function (x) { x.setAttribute('aria-current', x === b ? 'true' : 'false'); });
       zone.className = b.getAttribute('data-tel') === '1' ? 'tel' : '';
+      if (b.hasAttribute('data-bureau') && !b.getAttribute('data-doc')) zone.classList.add('bureau');
+      ajusterBureau();
       var src = b.getAttribute('data-src'), doc = b.getAttribute('data-doc');
       surDoc = !!doc;
       if (doc) { surPapier(doc); }

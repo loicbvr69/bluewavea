@@ -24,6 +24,8 @@
     padding:0;position:relative;overflow:hidden;
   }
   .carte img{display:block;width:100%;height:100%;object-fit:cover}
+  /* (03/12/2026) téléphone : la carte se réduit à la largeur de l’écran, sans être coupée */
+  @media screen{.bloc{max-width:100%}.carte{max-width:100%;height:auto;aspect-ratio:210/136}}
 
   /* aucun filet en pied de carte */
 
