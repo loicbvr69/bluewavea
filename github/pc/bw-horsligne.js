@@ -33,16 +33,33 @@ self.addEventListener('fetch', function (e) {
      jusqu'à 10 minutes (cache de GitHub Pages). La page et les fichiers du site sont désormais toujours
      revérifiés auprès du serveur (cache: 'no-cache') : une version publiée s'affiche au chargement suivant. */
   var frais = url.origin === self.location.origin;
+  /* (13/12/2026) réseau faible (sous-sol, 4G saturée) : l'ouverture attendait le réseau sans limite → écran noir
+     de longues secondes. Si le réseau ne répond pas en 3 secondes, la copie enregistrée s'ouvre tout de suite ;
+     la version du réseau, quand elle arrive, est rangée pour le lancement suivant. Sans copie, on attend le réseau. */
   if (r.mode === 'navigate') {
-    e.respondWith(
-      fetch(r, { cache: 'no-cache' }).then(function (rep) {
+    var reseau = fetch(r, { cache: 'no-cache' }).then(function (rep) {
+      if (rep && rep.ok) {
         var copie = rep.clone();
         caches.open(CACHE).then(function (c) { c.put('./index.html', copie); });
-        return rep;
+      }
+      return rep;
+    });
+    var secours = function () {
+      return caches.match('./index.html').then(function (m) { return m || caches.match('./'); });
+    };
+    e.respondWith(new Promise(function (ok, ko) {
+      var fini = false;
+      var minuteur = setTimeout(function () {
+        secours().then(function (m) { if (m && !fini) { fini = true; ok(m); } });
+      }, 3000);
+      reseau.then(function (rep) {
+        if (!fini) { fini = true; clearTimeout(minuteur); ok(rep); }
       }).catch(function () {
-        return caches.match('./index.html').then(function (m) { return m || caches.match('./'); });
-      })
-    );
+        clearTimeout(minuteur);
+        secours().then(function (m) { if (!fini) { fini = true; if (m) ok(m); else ko(new Error('hors connexion')); } });
+      });
+    }));
+    e.waitUntil(reseau.catch(function () {}));
     return;
   }
 
