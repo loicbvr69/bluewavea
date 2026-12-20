@@ -60,7 +60,7 @@
 
   <div id="ecran"><div class="centre"><div class="em">⏳</div><div class="st" style="margin-top:10px">Chargement de votre document…</div></div></div>
 
-  <div class="pied">BlueWavea · 4 place des Condamines · 69480 Anse<br>contact@bluewavea.fr · 06 50 37 89 30 · bluewavea.fr</div>
+  <div class="pied">BlueWavea · Rhône et alentours<br>contact@bluewavea.fr · 06 50 37 89 30 · bluewavea.fr</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -271,7 +271,7 @@
             subject: 'Votre ' + (d.type === 'devis' ? 'devis' : 'contrat') + ' BlueWavea — signé',
             text: 'Bonjour ' + d.clientNom + ',\n\nVotre ' + (d.type === 'devis' ? 'devis' : 'contrat')
               + ' a bien été signé le ' + signe.signeLeFr + '.\n\nVous en trouverez l\'exemplaire signé en pièce jointe : conservez-le.\n\n'
-              + 'BlueWavea\nEau pure maîtrisée\n4 place des Condamines\n69480 Anse\ncontact@bluewavea.fr · 06 50 37 89 30\nbluewavea.fr\nSIREN 892 317 496',
+              + 'BlueWavea\nEau pure maîtrisée\nRhône et alentours\ncontact@bluewavea.fr · 06 50 37 89 30\nbluewavea.fr\nSIREN 892 317 496',
             fichier: { name: (d.type === 'devis' ? 'Devis' : 'Contrat') + '_BlueWavea_signe.pdf', content: b64 },
           }),
         }).catch(function () {});
